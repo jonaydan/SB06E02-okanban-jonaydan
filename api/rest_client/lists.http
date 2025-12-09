@@ -1,0 +1,11 @@
+### Récupération de toutes les listes
+GET http://localhost:3000/lists
+
+### Création d'une liste
+POST http://localhost:3000/lists
+Content-Type: application/json
+
+{
+    "title": "Top des meilleurs chocolats !",
+    "position": 4
+}
