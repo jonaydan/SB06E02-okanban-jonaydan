@@ -1,19 +1,53 @@
-import { List } from '../models/index.js'
+// controllers/list.controller.js
+import { List } from '../models/index.js';
 
-export async function getAll(req, res) {
+export const listController = {
+  /**
+   * Récupère une liste par son ID.
+   */
+  getById: async (req, res) => {
     try {
-        const lists = await List.findAll()
-        res.status(200).json(lists)
-    } catch(error) {
-        res.status(500).json({error})
-    }
-}
-
-export async function create(req, res) {
-    try {
-        const list = await List.create(req.body)
-        res.status(200).json(list)
+      const { id } = req.params;
+      const list = await List.findByPk(id);
+      if (!list) {
+        return res.status(404).json({ error: 'Liste non trouvée' });
+      }
+      res.json(list);
     } catch (error) {
-        res.status(500).json({error})
+      res.status(500).json({ error: error.message });
     }
-}
+  },
+
+  /**
+   * Supprime une liste par son ID.
+   */
+  deleteById: async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await List.destroy({ where: { id } });
+      if (!deleted) {
+        return res.status(404).json({ error: 'Liste non trouvée' });
+      }
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  /**
+   * Met à jour une liste par son ID.
+   */
+  updateById: async (req, res) => {
+    try {
+      const { id } = req.params;
+      const [updated] = await List.update(req.body, { where: { id } });
+      if (!updated) {
+        return res.status(404).json({ error: 'Liste non trouvée' });
+      }
+      const updatedList = await List.findByPk(id);
+      res.json(updatedList);
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+};

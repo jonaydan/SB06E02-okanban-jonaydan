@@ -1,7 +1,9 @@
 import { Sequelize } from 'sequelize';
 import "dotenv/config"
 
-const sequelize = new Sequelize(process.env.DB_CONNECT)
+const sequelize = new Sequelize(process.env.DB_CONNECT, {
+  dialect: 'postgres'
+})
 
 try {
   await sequelize.authenticate(); // Connexion à la Base de donnée
