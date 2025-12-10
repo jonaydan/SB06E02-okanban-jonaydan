@@ -2,17 +2,25 @@
 GET http://localhost:3000/lists
 
 ### Récupération d'une liste par son ID
-GET http://localhost:3000/lists/3
+GET http://localhost:3000/lists/2
 
-
-### Création d'une liste
-POST http://localhost:3000/lists
+### Mise à jour d'une liste (PATCH)
+PATCH http://localhost:3000/lists/2
 Content-Type: application/json
 
-### supression d'une liste
-DELETE http://localhost:3000/lists/5
+{
+    "title": "Ma super liste mise à jour",
+    "position": 1
+}
+
+### Création d'une liste
+POST http://localhost:3000/toto
+Content-Type: application/json
 
 {
     "title": "Top des meilleurs chocolats !",
-    "position": 4
+    "position": 1
 }
+
+### supression d'une liste
+DELETE http://localhost:3000/lists/5 Either the requestedservice
