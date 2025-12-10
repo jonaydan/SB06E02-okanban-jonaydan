@@ -18,4 +18,10 @@ router.patch('/:id', cardController.updateById);
 // Supprimer une carte
 router.delete('/:id', cardController.deleteById);
 
+// Associer un label à une carte
+router.post('/:cardId/tags/:tagId', cardController.associateTag);
+
+// Retirer un label d'une carte
+router.delete('/:cardId/tags/:tagId', cardController.removeTag);
+
 export default router;

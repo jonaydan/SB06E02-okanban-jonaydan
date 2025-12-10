@@ -1,5 +1,5 @@
 // controllers/card.controller.js
-import { Card } from '../models/index.js';
+import { Card, Tag } from '../models/index.js';
 
 export const cardController = {
   /**
@@ -61,6 +61,38 @@ export const cardController = {
         return res.status(404).json({ error: 'Carte non trouvée' });
       }
       res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  // Associer un label à une carte
+  associateTag: async (req, res) => {
+    try {
+      const { cardId, tagId } = req.params;
+      const card = await Card.findByPk(cardId);
+      const tag = await Tag.findByPk(tagId);
+      if (!card || !tag) {
+        return res.status(404).json({ error: 'Carte ou label non trouvé' });
+      }
+      await card.addTag(tag);
+      res.json({ message: 'Label associé avec succès' });
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  // Retirer un label d'une carte
+  removeTag: async (req, res) => {
+    try {
+      const { cardId, tagId } = req.params;
+      const card = await Card.findByPk(cardId);
+      const tag = await Tag.findByPk(tagId);
+      if (!card || !tag) {
+        return res.status(404).json({ error: 'Carte ou label non trouvé' });
+      }
+      await card.removeTag(tag);
+      res.json({ message: 'Label retiré avec succès' });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }
