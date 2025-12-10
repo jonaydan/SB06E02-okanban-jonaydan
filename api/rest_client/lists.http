@@ -1,9 +1,16 @@
 ### Récupération de toutes les listes
 GET http://localhost:3000/lists
 
+### Récupération d'une liste par son ID
+GET http://localhost:3000/lists/3
+
+
 ### Création d'une liste
 POST http://localhost:3000/lists
 Content-Type: application/json
+
+### supression d'une liste
+DELETE http://localhost:3000/lists/5
 
 {
     "title": "Top des meilleurs chocolats !",

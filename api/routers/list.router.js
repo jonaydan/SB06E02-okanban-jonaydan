@@ -4,6 +4,9 @@ import { listController } from '../controllers/list.controller.js';
 
 const router = Router();
 
+// Récupérer toutes les listes
+router.get('/', listController.getAll);
+
 // Récupérer une liste par ID
 router.get('/:id', listController.getById);
 

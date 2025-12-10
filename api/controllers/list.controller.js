@@ -3,6 +3,18 @@ import { List } from '../models/index.js';
 
 export const listController = {
   /**
+   * Récupère toutes les listes.
+   */
+  getAll: async (req, res) => {
+    try {
+      const lists = await List.findAll({ order: [['position', 'ASC']] });
+      res.json(lists);
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  /**
    * Récupère une liste par son ID.
    */
   getById: async (req, res) => {
