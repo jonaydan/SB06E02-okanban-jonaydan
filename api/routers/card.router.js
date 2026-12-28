@@ -6,6 +6,10 @@ const router = Router();
 
 // Routes spécifiques d'abord (pour éviter les conflits)
 // Créer une carte dans une liste
+// ⚠️ Ce routeur est monté sur /cards dans app.js : le chemin /lists/:listId/cards
+// n'était donc jamais atteint (il faudrait POST /cards/lists/:id/cards).
+// On expose donc aussi /:listId/cards, qui correspond à l'usage attendu.
+router.post('/:listId/cards', cardController.create);
 router.post('/lists/:listId/cards', cardController.create);
 
 // Routes génériques

@@ -11,10 +11,11 @@ export const cors = (req, res, next) => {
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   if (req.method === 'OPTIONS') {
-    res.sendStatus(StatusCodes.OK);
-  } else {
-    next();
+    // La prérequête OPTIONS s'arrête ici : on ne rappelle PAS next()
+    // (sinon la requête continue vers les routes et renvoie une 404 après la 200).
+    return res.sendStatus(StatusCodes.OK);
   }
+  next();
 };
 
 export const errorHandler = (err, req, res, next) => {
